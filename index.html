@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishanth Katta | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0d12;
+  --panel: #11151d;
+  --text: #f2f4f8;
+  --muted: #9aa4b4;
+  --line: #27303d;
+  --accent: #b8f36b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #0b0d12ed;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navin {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.brand span { color: var(--accent); }
+
+.links {
+  display: flex;
+  gap: 25px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.links a:hover { color: var(--accent); }
+
+.menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: white;
+  padding: 8px 12px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 120px 0 90px;
+  background: radial-gradient(circle at 85% 20%, #b8f36b17, transparent 35%);
+}
+
+.eyebrow, .mono {
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 90px);
+  line-height: 1.05;
+  letter-spacing: -5px;
+  margin: 25px 0;
+}
+
+h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.intro {
+  max-width: 650px;
+  font-size: 18px;
+  color: #b5bdc9;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.herofoot {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 65px;
+  color: var(--muted);
+  font: 11px 'DM Mono', monospace;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 85px 0;
+  border-top: 1px solid #ffffff10;
+}
+
+.sectionhead {
+  margin-bottom: 35px;
+}
+
+.sectionhead h2 {
+  font-size: 42px;
+  letter-spacing: -2px;
+  margin-top: 10px;
+}
+
+.sectionhead p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* ABOUT */
+
+.aboutgrid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+
+.aboutcopy, .statbox, .card, .skillbox, .edu {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.aboutcopy p {
+  color: #b5bdc9;
+  margin-bottom: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.statbox strong {
+  display: block;
+  color: var(--accent);
+  font-size: 32px;
+}
+
+.statbox span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PROJECTS */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.card {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.cardtop {
+  display: flex;
+  justify-content: space-between;
+  color: var(--accent);
+  font: 11px 'DM Mono', monospace;
+}
+
+.card h3 {
+  font-size: 22px;
+  margin: 25px 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  font: 10px 'DM Mono', monospace;
+  border-radius: 4px;
+}
+
+/* EXPERIENCE */
+
+.experience {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 25px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.date {
+  color: var(--accent);
+  font: 11px 'DM Mono', monospace;
+}
+
+.experience h3 { font-size: 20px; }
+
+.experience .sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.experience p {
+  color: #b5bdc9;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* SKILLS */
+
+.skillgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.skillbox h3 { margin-bottom: 15px; }
+
+.skillbox p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* EDUCATION */
+
+.edu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edu p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.year {
+  color: var(--accent);
+  font: 12px 'DM Mono', monospace;
+}
+
+/* CERTIFICATIONS */
+
+.certs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cert {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 17px;
+  font-size: 13px;
+}
+
+.cert small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--accent);
+  color: #11170b;
+  border-radius: 14px;
+  padding: 45px;
+}
+
+.contact .mono { color: #33451e; }
+
+.contact h2 {
+  font-size: 50px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.contact p {
+  color: #3f4d30;
+}
+
+.contact .btn {
+  background: #11170b;
+  color: var(--accent);
+  margin-top: 20px;
+}
+
+.socials {
+  display: flex;
+  gap: 20px;
+  margin-top: 25px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+footer {
+  padding: 25px 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 11px 'DM Mono', monospace;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  .links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    padding: 25px;
+    flex-direction: column;
+  }
+
+  .links.open { display: flex; }
+  .menu { display: block; }
+
+  .aboutgrid, .cards, .skillgrid, .certs {
+    grid-template-columns: 1fr;
+  }
+
+  .experience {
+    grid-template-columns: 1fr;
+  }
+
+  .edu {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact h2 { font-size: 36px; }
+
+  footer { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+<div class="wrap navin">
+  <a href="#home" class="brand">NK<span>.</span></a>
+
+  <div class="links" id="navlinks">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <button class="menu" id="menu">Menu</button>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+<div class="wrap">
+
+  <div class="eyebrow">
+    Computer Science Student · Builder · Founder
+  </div>
+
+  <h1>
+    Hi, I'm<br>
+    <em>Nishanth Katta.</em>
+  </h1>
+
+  <p class="intro">
+    I'm a Computer Science and Engineering student at
+    VIT-AP University, interested in building useful
+    technology, exploring AI, and turning meaningful
+    ideas into real-world products.
+  </p>
+
+  <div class="actions">
+    <a href="#projects" class="btn primary">Explore My Work ↘</a>
+    <a href="https://www.linkedin.com/in/nishanth-katta-0b4933333/"
+       target="_blank" class="btn">LinkedIn ↗</a>
+  </div>
+
+  <div class="herofoot">
+    <span>Based in India</span>
+    <span>VIT-AP · 2024–2028</span>
+    <span>Open to opportunities</span>
+  </div>
+
+</div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="wrap">
+
+  <div class="sectionhead">
+    <div class="mono">01 / About</div>
+    <h2>A little about me.</h2>
+  </div>
+
+  <div class="aboutgrid">
+
+    <div class="aboutcopy">
+      <p>
+        I'm pursuing a B.Tech in Computer Science and
+        Engineering at VIT-AP University.
+      </p>
+
+      <p>
+        I enjoy working at the intersection of technology,
+        problem-solving, and ideas that can make a meaningful
+        difference.
+      </p>
+
+      <p>
+        As the founder of Emotionalsupport.ft, I've been
+        working on a student-focused initiative built around
+        a simple belief: Your feelings deserve to be heard.
+      </p>
+
+      <p>
+        I'm also exploring machine learning and natural
+        language processing through academic projects.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="statbox">
+        <strong>700+</strong>
+        <span>Interactions</span>
+      </div>
+
+      <div class="statbox">
+        <strong>100+</strong>
+        <span>Feature users</span>
+      </div>
+
+      <div class="statbox">
+        <strong>2028</strong>
+        <span>Expected graduation</span>
+      </div>
+
+      <div class="statbox">
+        <strong>7+</strong>
+        <span>Learning credentials</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="wrap">
+
+  <div class="sectionhead">
+    <div class="mono">02 / Selected Work</div>
+    <h2>Things I've worked on.</h2>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="cardtop">
+        <span>01 / STARTUP</span>
+        <span>FOUNDER</span>
+      </div>
+
+      <h3>Emotionalsupport.ft</h3>
+
+      <p>
+        A student-focused emotional support initiative
+        designed to give students a space to feel heard.
+        The beta launch reached 700+ interactions and
+        100+ feature users.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Product Building</span>
+        <span class="tag">Community</span>
+        <span class="tag">Student Wellbeing</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardtop">
+        <span>02 / NLP</span>
+        <span>ACADEMIC</span>
+      </div>
+
+      <h3>HaluQuestQA</h3>
+
+      <p>
+        An NLP project exploring incomplete-answer detection
+        using the HaluQuestQA dataset and a
+        DistilRoBERTa-based classification approach.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Hugging Face</span>
+        <span class="tag">NLP</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardtop">
+        <span>03 / WEB DEVELOPMENT</span>
+        <span>LEARNING</span>
+      </div>
+
+      <h3>Web Development</h3>
+
+      <p>
+        Developing responsive web experiences using
+        modern frontend technologies.
+      </p>
+
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardtop">
+        <span>04 / AI</span>
+        <span>EXPLORATION</span>
+      </div>
+
+      <h3>AI & Emerging Technologies</h3>
+
+      <p>
+        Exploring generative AI, prompt engineering,
+        and emerging technologies through courses
+        and hands-on learning.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Generative AI</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Hashgraph</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="wrap">
+
+  <div class="sectionhead">
+    <div class="mono">03 / Experience</div>
+    <h2>Where I've contributed.</h2>
+  </div>
+
+  <div class="experience">
+    <div class="date">FOUNDER · 2025–PRESENT</div>
+
+    <div>
+      <h3>Emotionalsupport.ft</h3>
+      <div class="sub">Founder</div>
+
+      <p>
+        Started and developed a student-focused initiative
+        for students navigating stress and emotional
+        overwhelm.
+      </p>
+    </div>
+  </div>
+
+  <div class="experience">
+    <div class="date">INTERNSHIP</div>
+
+    <div>
+      <h3>Linkific</h3>
+      <div class="sub">Executive Officer Intern</div>
+
+      <p>
+        Experience in an executive officer intern role.
+        Add your exact dates and responsibilities here.
+      </p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="wrap">
+
+  <div class="sectionhead">
+    <div class="mono">04 / Toolkit</div>
+    <h2>Skills & Interests.</h2>
+  </div>
+
+  <div class="skillgrid">
+
+    <div class="skillbox">
+      <h3>Programming</h3>
+      <p>Java · Python · HTML · CSS · JavaScript</p>
+    </div>
+
+    <div class="skillbox">
+      <h3>AI & Data</h3>
+      <p>Generative AI · NLP · Prompt Engineering · ML</p>
+    </div>
+
+    <div class="skillbox">
+      <h3>Tools & Technologies</h3>
+      <p>Hugging Face · MATLAB · Hashgraph</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="wrap">
+
+  <div class="sectionhead">
+    <div class="mono">05 / Education</div>
+    <h2>Education.</h2>
+  </div>
+
+  <div class="edu">
+    <div>
+      <h3>VIT-AP University</h3>
+      <p>
+        Bachelor of Technology · Computer Science and Engineering
+      </p>
+    </div>
+
+    <div class="year">2024 — 2028</div>
+  </div>
+
+  <br><br>
+
+  <div class="sectionhead">
+    <div class="mono">CERTIFICATIONS</div>
+    <h2 style="font-size:28px">Learning Milestones.</h2>
+  </div>
+
+  <div class="certs">
+
+    <div class="cert">
+      IBM Generative AI Certification
+      <small>IBM · July 2026</small>
+    </div>
+
+    <div class="cert">
+      AI Tools
+      <small>Be10x · March 2026</small>
+    </div>
+
+    <div class="cert">
+      Prompt Engineering
+      <small>upGrad · March 2026</small>
+    </div>
+
+    <div class="cert">
+      Web Design and Development
+      <small>MSDE Skill India · March 2026</small>
+    </div>
+
+    <div class="cert">
+      Hashgraph Developer Course
+      <small>The Hashgraph Association · February 2026</small>
+    </div>
+
+    <div class="cert">
+      MATLAB Onramp
+      <small>MATLAB@UCL · October 2024</small>
+    </div>
+
+    <div class="cert">
+      Entrepreneurship
+      <small>Wadhwani Foundation</small>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="wrap">
+
+  <div class="contact">
+
+    <div class="mono">06 / Let's Connect</div>
+
+    <h2>Have an idea? Let's make it happen.</h2>
+
+    <p>
+      I'm interested in connecting with people,
+      learning from new experiences, and exploring
+      opportunities where I can contribute and grow.
+    </p>
+
+    <a class="btn"
+       href="mailto:nishanth.24bce7438@vitapstudent.ac.in">
+       Send Me an Email ↗
+    </a>
+
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/nishanth-katta-0b4933333/"
+         target="_blank">LinkedIn ↗</a>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<footer class="wrap">
+  <span>© <span id="year"></span> Nishanth Katta</span>
+  <span>Built with HTML, CSS & JavaScript</span>
+  <a href="#home">Back to top ↑</a>
+</footer>
+
+<script>
+  // Current year
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Mobile navigation
+  const menu = document.getElementById("menu");
+  const links = document.getElementById("navlinks");
+
+  menu.addEventListener("click", () => {
+    links.classList.toggle("open");
+  });
+
+  links.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      links.classList.remove("open");
+    });
+  });
+</script>
+
+</body>
+</html>
